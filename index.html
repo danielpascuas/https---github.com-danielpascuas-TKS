@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Checklist de Configuración de Equipos</title>
+<style>
+    body { font-family: Arial, sans-serif; background: #f2f7fa; padding: 20px; }
+    h2 { background:#006699; color:white; padding:10px; border-radius:5px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 25px; }
+    td, th { border: 1px solid #999; padding: 8px; font-size: 14px; }
+    th { background: #d9e7f0; }
+    .si-no { text-align: center; width: 120px; }
+</style>
+</head>
+<body>
+
+<h1>Checklist de Configuración de Equipos</h1>
+
+<form>
+    <h3>Datos del Equipo</h3>
+    <table>
+    <tr>
+        <th>Placa</th>
+        <td><input type="text" name="placa" style="width: 100%;"></td>
+    </tr>
+    <tr>
+        <th>Serial</th>
+        <td><input type="text" name="serial" style="width: 100%;"></td>
+    </tr>
+    <tr>
+        <th>Nombre del equipo / Responsable</th>
+        <td><input type="text" name="responsable" style="width: 100%;"></td>
+    </tr>
+    <tr>
+        <th>Dirección IP</th>
+        <td><input type="text" name="ip" style="width: 100%;"></td>
+    </tr>
+<!-- ============================= -->
+<!-- USUARIO ADMINISTRADOR -->
+<!-- ============================= -->
+<h2>USUARIO ADMINISTRADOR</h2>
+<table>
+<tr>
+    <th>Actividad</th>
+    <th>Descripción</th>
+    <th class="si-no">SI</th>
+    <th class="si-no">NO</th>
+</tr>
+
+<tr>
+    <td>Crear usuario administrador</td>
+    <td>Se realiza la creación del usuario administrador, con seguridad del área de sistemas.</td>
+    <td><input type="radio" name="admin_crear" value="si"></td>
+    <td><input type="radio" name="admin_crear" value="no"></td>
+</tr>
+
+<tr>
+    <td>Contraseña</td>
+    <td>Se establece contraseña de seguridad predeterminada.</td>
+    <td><input type="radio" name="admin_pass" value="si"></td>
+    <td><input type="radio" name="admin_pass" value="no"></td>
+</tr>
+
+<tr>
+    <td>Crear usuario estándar</td>
+    <td>Identificar la existencia del usuario estándar.</td>
+    <td><input type="radio" name="user_std" value="si"></td>
+    <td><input type="radio" name="user_std" value="no"></td>
+</tr>
+
+<tr>
+    <td>Aplicar restricciones</td>
+    <td>gpedit.msc</td>
+    <td><input type="radio" name="restricciones" value="si"></td>
+    <td><input type="radio" name="restricciones" value="no"></td>
+</tr>
+</table>
+
+<!-- ============================= -->
+<!-- GRUPO DE TRABAJO -->
+<!-- ============================= -->
+<h2>GRUPO DE TRABAJO</h2>
+<table>
+<tr>
+    <td>Grupo de trabajo</td>
+    <td>Nombre del equipo / Cambiar a HOSPITAL01</td>
+    <td><input type="radio" name="grupo" value="si"></td>
+    <td><input type="radio" name="grupo" value="no"></td>
+</tr>
+</table>
+
+<!-- ============================= -->
+<!-- NOMBRE DE EQUIPO -->
+<!-- ============================= -->
+<h2>NOMBRE DE EQUIPO</h2>
+<table>
+<tr>
+    <td>Nombre del equipo</td>
+    <td>Determinar nombre según unidad funcional y consecutivo</td>
+    <td><input type="radio" name="nombre_equipo" value="si"></td>
+    <td><input type="radio" name="nombre_equipo" value="no"></td>
+</tr>
+</table>
+
+<!-- ============================= -->
+<!-- DIRECCIÓN IP -->
+<!-- ============================= -->
+<h2>DIRECCIÓN IP</h2>
+<table>
+<tr>
+    <td>Dirección IP</td>
+    <td>Configuración TCP-IP4 según red local</td>
+    <td><input type="radio" name="ip" value="si"></td>
+    <td><input type="radio" name="ip" value="no"></td>
+</tr>
+</table>
+
+<!-- ============================= -->
+<!-- LOGOS INSTITUCIONALES -->
+<!-- ============================= -->
+<h2>LOGOS INSTITUCIONALES</h2>
+<table>
+<tr>
+    <td>Copiar logos</td>
+    <td>Copiar logo institucional a Imágenes</td>
+    <td><input type="radio" name="logos" value="si"></td>
+    <td><input type="radio" name="logos" value="no"></td>
+</tr>
+</table>
+
+<!-- ============================= -->
+<!-- UNIDADES DE RED -->
+<!-- ============================= -->
+<h2>UNIDADES DE RED</h2>
+<table>
+<tr><th>Unidad</th><th>Ruta</th><th>SI</th><th>NO</th></tr>
+
+<tr><td>P</td><td>\\10.10.1.204\PSC</td><td><input type="radio" name="unidad_p" value="si"></td><td><input type="radio" name="unidad_p" value="no"></td></tr>
+<tr><td>W</td><td>\\10.10.1.200\f</td><td><input type="radio" name="unidad_w" value="si"></td><td><input type="radio" name="unidad_w" value="no"></td></tr>
+<tr><td>M</td><td>\\10.10.1.200\d</td><td><input type="radio" name="unidad_m" value="si"></td><td><input type="radio" name="unidad_m" value="no"></td></tr>
+<tr><td>Y</td><td>\\10.10.1.200\g\ADMINISTRACION</td><td><input type="radio" name="unidad_y" value="si"></td><td><input type="radio" name="unidad_y" value="no"></td></tr>
+<tr><td>Z</td><td>\\10.10.1.200\g\NEWCOBOL</td><td><input type="radio" name="unidad_z" value="si"></td><td><input type="radio" name="unidad_z" value="no"></td></tr>
+
+</table>
+
+<!-- ============================= -->
+<!-- VERIFICAR PROXY -->
+<!-- ============================= -->
+<h2>VERIFICAR PROXY</h2>
+<table>
+<tr>
+    <td>Proxy configurado</td>
+    <td>Propiedades de Internet / Configuración LAN</td>
+    <td><input type="radio" name="proxy" value="si"></td>
+    <td><input type="radio" name="proxy" value="no"></td>
+</tr>
+</table>
+
+<!-- ============================= -->
+<!-- DOCUMENTOS INSTITUCIONALES -->
+<!-- ============================= -->
+<h2>DOCUMENTOS INSTITUCIONALES - DRIVE</h2>
+<table>
+<tr>
+    <td>Acceso a OneDrive</td>
+    <td>https://hospitalgranada-my.sharepoint.com/...</td>
+    <td><input type="radio" name="drive" value="si"></td>
+    <td><input type="radio" name="drive" value="no"></td>
+</tr>
+</table>
+
+<!-- ============================= -->
+<!-- BIOS -->
+<!-- ============================= -->
+<h2>BIOS</h2>
+<table>
+<tr><td>Audio</td><td>Desactivar audio en BIOS</td><td><input type="radio" name="bios_audio" value="si"></td><td><input type="radio" name="bios_audio" value="no"></td></tr>
+<tr><td>WiFi</td><td>Desactivar WiFi / Bluetooth en BIOS</td><td><input type="radio" name="bios_wifi" value="si"></td><td><input type="radio" name="bios_wifi" value="no"></td></tr>
+<tr><td>Contraseña</td><td>Establecer contraseña BIOS</td><td><input type="radio" name="bios_pass" value="si"></td><td><input type="radio" name="bios_pass" value="no"></td></tr>
+</table>
+
+<!-- ============================= -->
+<!-- ANTIVIRUS -->
+<!-- ============================= -->
+<h2>ANTIVIRUS</h2>
+<table>
+<tr>
+    <td>Instalación antivirus</td>
+    <td>\\10.10.1.99\klshare\PkgInst\NetAgent_10.5...</td>
+    <td><input type="radio" name="antivirus" value="si"></td>
+    <td><input type="radio" name="antivirus" value="no"></td>
+</tr>
+</table>
+
+<!-- ============================= -->
+<!-- GPEDIT -->
+<!-- ============================= -->
+<h2>RESTRICCIONES - GPEDIT.MSC</h2>
+<table>
+<tr><td>Bloquear puertos USB</td><td>Acceso a almacenamiento extraíble</td><td><input type="radio" name="usb" value="si"></td><td><input type="radio" name="usb" value="no"></td></tr>
+<tr><td>Bloquear panel de control</td><td>Prohibir acceso a panel</td><td><input type="radio" name="panel" value="si"></td><td><input type="radio" name="panel" value="no"></td></tr>
+<tr><td>Bloquear agregar o quitar programas</td><td>Habilitar restricción</td><td><input type="radio" name="programas" value="si"></td><td><input type="radio" name="programas" value="no"></td></tr>
+<tr><td>Bloquear fondo de pantalla</td><td>Impedir cambio de fondo</td><td><input type="radio" name="fondo" value="si"></td><td><input type="radio" name="fondo" value="no"></td></tr>
+<tr><td>Crear objetos globales</td><td>Asignar derechos a usuario estándar</td><td><input type="radio" name="objetos" value="si"></td><td><input type="radio" name="objetos" value="no"></td></tr>
+</table>
+
+<!-- ============================= -->
+<!-- PROGRAMAS -->
+<!-- ============================= -->
+<h2>DESINSTALAR PROGRAMAS</h2>
+<table>
+<tr>
+    <td>Programas innecesarios eliminados</td>
+    <td>Desinstalación del software no institucional</td>
+    <td><input type="radio" name="desinstalar" value="si"></td>
+    <td><input type="radio" name="desinstalar" value="no"></td>
+</tr>
+</table>
+
+<h2>OBSERVACIONES</h2>
+<textarea name="observaciones" style="width:100%; height:120px;"></textarea>
+
+<br><br>
+<button type="submit" style="padding:10px 20px; font-size:16px;">Guardar</button>
+
+</form>
+
+</body>
+</html>

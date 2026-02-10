@@ -1,0 +1,17 @@
+.estado-abierto {
+    background-color: #f32828; /* Verde suave */
+    color: #f8f4f4; /* Verde oscuro */
+    font-weight: bold;
+}
+
+.estado-cerrado {
+    background-color: #25a721; /* Rojo suave */
+    color: #faf5f5; /* Rojo oscuro */
+    font-weight: bold;
+}
+
+.estado-proceso {
+    background-color: #f76f31; /* Amarillo suave */
+    color: #f8f5f5; /* Amarillo oscuro */
+    font-weight: bold;
+}

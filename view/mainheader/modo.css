@@ -1,0 +1,20 @@
+/* Transición suave */
+body {
+    transition: background 0.3s, color 0.3s;
+    background: #ffffff;
+    color: #000000;
+  }
+  
+  /* Modo oscuro */
+  .dark-mode {
+    background: #121212;
+    color: #f1f1f1;
+  }
+  
+  .dark-mode .site-header {
+    background: #1e1e1e;
+  }
+  
+  .dark-mode a {
+    color: #4da3ff;
+  }

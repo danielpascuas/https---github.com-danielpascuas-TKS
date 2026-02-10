@@ -1,0 +1,143 @@
+-- MariaDB dump 10.19  Distrib 10.4.32-MariaDB, for Win64 (AMD64)
+--
+-- Host: localhost    Database: contrasenas
+-- ------------------------------------------------------
+-- Server version	10.4.32-MariaDB
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `notificaciones`
+--
+
+DROP TABLE IF EXISTS `notificaciones`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `notificaciones` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `ticket_id` int(11) NOT NULL,
+  `mensaje` varchar(255) NOT NULL,
+  `fecha` datetime DEFAULT current_timestamp(),
+  `leido` tinyint(1) DEFAULT 0 COMMENT '0 = no leído, 1 = leído',
+  `usu_id_destino` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_ticket_id` (`ticket_id`),
+  KEY `idx_usu_id_destino` (`usu_id_destino`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `notificaciones`
+--
+
+LOCK TABLES `notificaciones` WRITE;
+/*!40000 ALTER TABLE `notificaciones` DISABLE KEYS */;
+/*!40000 ALTER TABLE `notificaciones` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `tm_respuesta`
+--
+
+DROP TABLE IF EXISTS `tm_respuesta`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `tm_respuesta` (
+  `tick_id` int(11) NOT NULL DEFAULT current_timestamp(),
+  `usu_id` int(11) NOT NULL,
+  `usu_mon` varchar(50) NOT NULL,
+  `usu_ape` varchar(50) NOT NULL,
+  `respuesta` text NOT NULL,
+  `fecha_creacion` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `tm_respuesta`
+--
+
+LOCK TABLES `tm_respuesta` WRITE;
+/*!40000 ALTER TABLE `tm_respuesta` DISABLE KEYS */;
+/*!40000 ALTER TABLE `tm_respuesta` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `tm_ticket`
+--
+
+DROP TABLE IF EXISTS `tm_ticket`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `tm_ticket` (
+  `tick_id` int(11) NOT NULL AUTO_INCREMENT,
+  `usu_id` int(11) NOT NULL,
+  `cat_id` varchar(90) NOT NULL,
+  `tick_titulo` varchar(150) NOT NULL,
+  `tick_descrip` text NOT NULL,
+  `estado` enum('Abierto','En proceso','Cerrado') DEFAULT 'Abierto',
+  `fecha_creacion` timestamp NOT NULL DEFAULT current_timestamp(),
+  `usu_mon` varchar(50) NOT NULL,
+  `usu_ape` varchar(50) NOT NULL,
+  PRIMARY KEY (`tick_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `tm_ticket`
+--
+
+LOCK TABLES `tm_ticket` WRITE;
+/*!40000 ALTER TABLE `tm_ticket` DISABLE KEYS */;
+/*!40000 ALTER TABLE `tm_ticket` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `tm_usuario`
+--
+
+DROP TABLE IF EXISTS `tm_usuario`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `tm_usuario` (
+  `usu_id` int(15) NOT NULL,
+  `usu_mon` varchar(150) DEFAULT NULL,
+  `usu_ape` varchar(150) DEFAULT NULL,
+  `usu_correo` varchar(150) NOT NULL,
+  `usu_pass` varchar(150) NOT NULL,
+  `fecha_crea` datetime DEFAULT NULL,
+  `fecha_modi` datetime DEFAULT NULL,
+  `fecha_elim` datetime DEFAULT NULL,
+  `estado` int(11) NOT NULL,
+  `rol` enum('admin','usuario') DEFAULT 'usuario'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci COMMENT='tabla mantenedora de usuarios';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `tm_usuario`
+--
+
+LOCK TABLES `tm_usuario` WRITE;
+/*!40000 ALTER TABLE `tm_usuario` DISABLE KEYS */;
+INSERT INTO `tm_usuario` VALUES (1120378817,'DANIEL ALBERTO MAQUERRY','PASCUAS BERMUDEZ','dapascuas777@gmail.com','$2y$10$PEhRk1FRL0BVtCfK8ARNbevQwngx7sIxzUuHymuuP4QiDDgWsNCA6','2025-12-18 09:48:14','2025-12-18 09:52:03',NULL,1,'admin');
+/*!40000 ALTER TABLE `tm_usuario` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2025-12-18 11:07:05
